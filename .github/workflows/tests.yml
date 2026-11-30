@@ -48,8 +48,15 @@ jobs:
           version: latest-known
           enable-cache: true
       - run: uv sync --locked --dev
-      - run: uv run --with coverage coverage run -m pytest
-      - run: uv run --with coverage coverage report
+      - run: uv run --locked coverage run -m pytest
+      - run: uv run --locked coverage report
+      - run: uv run --locked coverage xml
+      - uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml
+          disable_search: true
+          fail_ci_if_error: false
 
   package:
     runs-on: ${{ matrix.os }}

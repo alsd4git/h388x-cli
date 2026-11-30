@@ -55,7 +55,7 @@ markers = [
 ]
 
 [tool.coverage.run]
-source = ["h388x_cli"]
+source_pkgs = ["h388x_cli"]
 branch = true
 
 [tool.coverage.report]
@@ -67,6 +67,7 @@ fail_under = 40
 
 [dependency-groups]
 dev = [
+    "coverage>=7.10.6,<8",
     "pytest>=9.0.3",
     "responses>=0.26.1",
     "ruff>=0.15.21",
