@@ -16,15 +16,22 @@ specific to the AGZHM family. The CLI does not support every H388X firmware.
 
 ## Quick start
 
-You need Python 3.10 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/),
-access to your modem's local network and its WebUI administrator credentials.
-Firmware differences matter; see the [AGZHM firmware notes](docs/usage-guide.md#notes-on-agzhm-firmware-quirks).
+You need Python 3.10 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/)
+and Git. Try the released CLI's help without a persistent installation or a modem session:
+
+```bash
+uvx --from "git+https://github.com/alsd4git/h388x-cli.git@v0.2.1" h388x --help
+```
+
+For regular use, install the same released tag:
 
 ```bash
 uv tool install "git+https://github.com/alsd4git/h388x-cli.git@v0.2.1"
 h388x --help
 ```
 
+Modem commands require access to the local network and WebUI administrator credentials.
+Firmware differences matter; see the [AGZHM firmware notes](docs/usage-guide.md#notes-on-agzhm-firmware-quirks).
 Set `H388X_PASSWORD` in your process environment or a private configuration file
 using the [configuration guide](docs/usage-guide.md#configuration). `H388X_HOST` defaults to
 `192.168.1.1`; set it if your modem uses another address. Avoid putting the

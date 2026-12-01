@@ -64,8 +64,9 @@ CI still runs after each push. A separate ruleset with no bypass blocks force
 pushes, deletion and merge commits on `main`, including for administrators.
 Private vulnerability reporting is the primary security contact.
 
-For each release, verify the HTTPS tag and direct-wheel installation examples
-in README from a clean environment without repository credentials.
+For each release, verify the HTTPS tag example in README and the direct-wheel
+example in [the installation guide](docs/usage-guide.md#published-github-release-asset)
+from a clean environment without repository credentials.
 
 Keep PyPI publishing separate until its release workflow is configured.
 
@@ -84,7 +85,28 @@ running the quality gates. Authentication and lookup errors fail the workflow
 rather than being treated as a missing release. Republishing assets requires a
 separate, deliberate maintainer action.
 
-## Verify the published private Release asset
+## Verify the published public Release asset
+
+Use the actual wheel attached to the GitHub Release, rather than only a local
+build. Replace `X.Y.Z` with the published version in both the tag and filename:
+
+```bash
+uvx --from "https://github.com/alsd4git/h388x-cli/releases/download/vX.Y.Z/h388x_cli-X.Y.Z-py3-none-any.whl" h388x --help
+```
+
+Verify the persistent installation in a separate clean tool environment:
+
+```bash
+uv tool install "https://github.com/alsd4git/h388x-cli/releases/download/vX.Y.Z/h388x_cli-X.Y.Z-py3-none-any.whl"
+h388x --help
+```
+
+The public download requires neither repository credentials nor Git. It pins
+the h388x-cli artifact; compatible dependency versions are still resolved by
+the installer. Help does not require a modem session. Validate source installs
+separately using the matching HTTPS Git tag from README.
+
+## Optional authenticated or private asset verification
 
 For a private repository, use an authenticated GitHub CLI session to download the
 actual published wheel and test that artifact rather than only the local build. Replace

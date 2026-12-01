@@ -6,6 +6,16 @@ The project follows Semantic Versioning-style releases while the command and JSO
 
 ## [Unreleased]
 
+### Fixed
+
+- Require a setuptools version that supports the existing SPDX license
+  expression and explicitly include the MIT license in distribution metadata.
+
+### Changed
+
+- Lead the quick start with tag-pinned one-off help and align release
+  verification with the public HTTPS artifact and installation guide.
+
 ## [0.2.1] - 2026-10-27
 
 ### Security
