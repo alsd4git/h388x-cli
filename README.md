@@ -2,7 +2,8 @@
 
 [![CI](https://github.com/alsd4git/h388x-cli/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/alsd4git/h388x-cli/actions/workflows/tests.yml)
 [![Latest release](https://img.shields.io/github/v/release/alsd4git/h388x-cli)](https://github.com/alsd4git/h388x-cli/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/h388x-cli)](https://pypi.org/project/h388x-cli/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://raw.githubusercontent.com/alsd4git/h388x-cli/main/LICENSE)
 
 A command-line interface to manage your ZTE **H388X** modem (TIM HUB+),
 firmware family **AGZHM_*** (tested on `AGZHM_1.4.4`).
@@ -12,21 +13,29 @@ Commands return readable tables or JSON for scripts. Firmware support is
 specific to the AGZHM family. The CLI does not support every H388X firmware.
 
 
-![H388X device information with the serial number redacted](assets/device-info.svg)
+![H388X device information with the serial number redacted](https://raw.githubusercontent.com/alsd4git/h388x-cli/main/assets/device-info.svg)
 
 ## Quick start
 
-You need Python 3.10 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/),
-access to your modem's local network and its WebUI administrator credentials.
-Firmware differences matter; see the [AGZHM firmware notes](docs/usage-guide.md#notes-on-agzhm-firmware-quirks).
+You need Python 3.10 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Install [`h388x-cli` from PyPI](https://pypi.org/project/h388x-cli/). The installed command is
+`h388x`; showing help does not require a modem session:
 
 ```bash
-uv tool install "git+https://github.com/alsd4git/h388x-cli.git@v0.2.1"
+uv tool install h388x-cli
 h388x --help
 ```
 
+To try it without a persistent installation:
+
+```bash
+uvx --from h388x-cli h388x --help
+```
+
+Modem commands require access to the local network and WebUI administrator credentials.
+Firmware differences matter; see the [AGZHM firmware notes](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#notes-on-agzhm-firmware-quirks).
 Set `H388X_PASSWORD` in your process environment or a private configuration file
-using the [configuration guide](docs/usage-guide.md#configuration). `H388X_HOST` defaults to
+using the [configuration guide](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#configuration). `H388X_HOST` defaults to
 `192.168.1.1`; set it if your modem uses another address. Avoid putting the
 password in command-line arguments or shell history.
 
@@ -50,8 +59,8 @@ $ h388x --json info | jq '{model, serial_number: "REDACTED", software_version}'
 }
 ```
 
-Continue with the [command reference](docs/usage-guide.md#command-reference) or the
-[WebUI coverage inventory](docs/webui-coverage.md). This static walkthrough
+Continue with the [command reference](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#command-reference) or the
+[WebUI coverage inventory](https://github.com/alsd4git/h388x-cli/blob/main/docs/webui-coverage.md). This static walkthrough
 uses the real captured output above.
 
 
@@ -73,8 +82,8 @@ Start with these inspection commands:
 
 Put `--json` before the subcommand, for example `h388x --json wan`.
 For supported writes, options, and discovery commands, use the
-[full command reference](docs/usage-guide.md#command-reference) and
-[WebUI coverage inventory](docs/webui-coverage.md).
+[full command reference](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#command-reference) and
+[WebUI coverage inventory](https://github.com/alsd4git/h388x-cli/blob/main/docs/webui-coverage.md).
 
 ### Sensitive local output
 
@@ -85,26 +94,26 @@ overwrite existing files. Custom output paths still need local ignore rules.
 
 `--json` changes formatting; it does not authorize writes. Deletion and reboot
 commands require explicit confirmation or `--yes` in non-interactive mode.
-Read the [output-safety details](docs/usage-guide.md#sensitive-local-output)
-and [error-handling guide](docs/error-handling.md) before automation.
+Read the [output-safety details](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#sensitive-local-output)
+and [error-handling guide](https://github.com/alsd4git/h388x-cli/blob/main/docs/error-handling.md) before automation.
 
 ## Installation
 
 The quick start uses the released Git tag. The guide also covers
-[one-off execution, SSH installation and release assets](docs/usage-guide.md#installation).
+[one-off execution, SSH installation and release assets](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#installation).
 For source development and shell completion, see
-[local development](docs/usage-guide.md#local-development) and
-[shell completion](docs/usage-guide.md#shell-completion).
+[local development](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#local-development) and
+[shell completion](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#shell-completion).
 
 ## Configuration
 
-See the [configuration guide](docs/usage-guide.md#configuration) for environment
+See the [configuration guide](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#configuration) for environment
 variables, private configuration files, saved sessions and the optional
 real-device smoke test. A modem session is a credential; do not commit it.
 
 ## Usage
 
-The [usage recipes](docs/usage-guide.md#usage) include JSON output, live status
+The [usage recipes](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#usage) include JSON output, live status
 refresh, read-only inspection and operational commands. The preview image above
 comes from the redacted device-information capture reproduced in the quick
 start, recorded on 2026-10-27. It is a static capture, not a live status display.
@@ -113,7 +122,7 @@ start, recorded on 2026-10-27. It is a static capture, not a live status display
 
 Support is firmware-specific. In particular, `renew-ip` is not available on
 the observed AGZHM_1.4.4 firmware; rebooting instead interrupts connectivity.
-Read the [firmware notes](docs/usage-guide.md#notes-on-agzhm-firmware-quirks)
+Read the [firmware notes](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#notes-on-agzhm-firmware-quirks)
 before using write commands.
 
 ## Testing
@@ -127,9 +136,9 @@ uv run ruff format --check h388x_cli tests
 uv run pytest
 ```
 
-See [testing and optional device checks](docs/usage-guide.md#testing).
+See [testing and optional device checks](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#testing).
 A live router is not required for the automated suite.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/alsd4git/h388x-cli/blob/main/LICENSE).

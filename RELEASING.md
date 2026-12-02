@@ -1,7 +1,7 @@
 # Releasing h388x-cli
 
 `h388x-cli` uses `vMAJOR.MINOR.PATCH` tags and GitHub Releases. Development,
-validation and packaging use `uv`; publishing to PyPI is intentionally not enabled.
+validation and packaging use `uv`. PyPI uses the separate manual workflow below.
 
 ## Before tagging
 
@@ -64,10 +64,9 @@ CI still runs after each push. A separate ruleset with no bypass blocks force
 pushes, deletion and merge commits on `main`, including for administrators.
 Private vulnerability reporting is the primary security contact.
 
-For each release, verify the HTTPS tag and direct-wheel installation examples
-in README from a clean environment without repository credentials.
-
-Keep PyPI publishing separate until its release workflow is configured.
+For each release, verify the HTTPS tag example in README and the direct-wheel
+example in [the installation guide](docs/usage-guide.md#published-github-release-asset)
+from a clean environment without repository credentials.
 
 The tag-triggered `Release` workflow deliberately fails before publishing if:
 
@@ -84,7 +83,28 @@ running the quality gates. Authentication and lookup errors fail the workflow
 rather than being treated as a missing release. Republishing assets requires a
 separate, deliberate maintainer action.
 
-## Verify the published private Release asset
+## Verify the published public Release asset
+
+Use the actual wheel attached to the GitHub Release, rather than only a local
+build. Replace `X.Y.Z` with the published version in both the tag and filename:
+
+```bash
+uvx --from "https://github.com/alsd4git/h388x-cli/releases/download/vX.Y.Z/h388x_cli-X.Y.Z-py3-none-any.whl" h388x --help
+```
+
+Verify the persistent installation in a separate clean tool environment:
+
+```bash
+uv tool install "https://github.com/alsd4git/h388x-cli/releases/download/vX.Y.Z/h388x_cli-X.Y.Z-py3-none-any.whl"
+h388x --help
+```
+
+The public download requires neither repository credentials nor Git. It pins
+the h388x-cli artifact; compatible dependency versions are still resolved by
+the installer. Help does not require a modem session. Validate source installs
+separately using the matching HTTPS Git tag from README.
+
+## Optional authenticated or private asset verification
 
 For a private repository, use an authenticated GitHub CLI session to download the
 actual published wheel and test that artifact rather than only the local build. Replace
@@ -122,7 +142,21 @@ uvx --from "git+ssh://git@github.com/alsd4git/h388x-cli.git@v0.2.1" h388x --help
 
 Use an existing released tag; do not use an unpinned branch as the recommended install path.
 
-## PyPI
 
-PyPI publication remains separate from GitHub Releases. If it is enabled later, prefer
-Trusted Publishing / OIDC instead of storing a long-lived API token in repository secrets.
+## PyPI publication
+
+After the GitHub Release workflow succeeds, publish the verified wheel and source
+distribution with the manual workflow on `main`:
+
+```sh
+gh workflow run publish-pypi.yml --ref main -f release-tag=vX.Y.Z
+```
+
+For the first upload, configure a pending GitHub Actions Trusted Publisher for
+`h388x-cli` on PyPI: owner `alsd4git`, repository `h388x-cli`,
+workflow `publish-pypi.yml`, environment `pypi`. Restrict this environment to
+the `main` branch. No shared API token is needed.
+
+The workflow requires the exact tag on `main` and compares the public files
+with the retained artifacts from the successful release workflow. Run it before
+those artifacts expire, then verify the uploaded version with a clean install.

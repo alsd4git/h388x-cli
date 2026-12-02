@@ -22,7 +22,7 @@ access to your modem's local network and its WebUI administrator credentials.
 Firmware differences matter; see the [AGZHM firmware notes](#notes-on-agzhm-firmware-quirks).
 
 ```bash
-uv tool install "git+https://github.com/alsd4git/h388x-cli.git@v0.2.1"
+uv tool install h388x-cli
 h388x --help
 ```
 
@@ -194,27 +194,37 @@ as sensitive and add an explicit local ignore rule before working with Git. A
 
 ## Installation
 
-### Tagged release with uv (recommended)
+### PyPI (recommended)
+
+Install [`h388x-cli` from PyPI](https://pypi.org/project/h388x-cli/) or try the
+`h388x` command without a persistent installation:
+
+```bash
+uv tool install h388x-cli
+uvx --from h388x-cli h388x --help
+```
+
+### Tagged GitHub release
 
 Install the released tag over HTTPS without a
 GitHub account or SSH key:
 
 ```bash
-uv tool install "git+https://github.com/alsd4git/h388x-cli.git@v0.2.1"
-uvx --from "git+https://github.com/alsd4git/h388x-cli.git@v0.2.1" h388x --help
+uv tool install "git+https://github.com/alsd4git/h388x-cli.git@v0.2.2"
+uvx --from "git+https://github.com/alsd4git/h388x-cli.git@v0.2.2" h388x --help
 ```
 
 If you prefer SSH and have configured GitHub SSH access, pin the tool to an
 actual released tag:
 
 ```bash
-uv tool install "git+ssh://git@github.com/alsd4git/h388x-cli.git@v0.2.1"
+uv tool install "git+ssh://git@github.com/alsd4git/h388x-cli.git@v0.2.2"
 ```
 
 For a one-off invocation without keeping a persistent tool environment:
 
 ```bash
-uvx --from "git+ssh://git@github.com/alsd4git/h388x-cli.git@v0.2.1" h388x --help
+uvx --from "git+ssh://git@github.com/alsd4git/h388x-cli.git@v0.2.2" h388x --help
 ```
 
 `uvx` is an alias for `uv tool run`; both commands create an isolated tool
@@ -226,17 +236,17 @@ for SSH authentication.
 The wheel can also be installed directly:
 
 ```bash
-uv tool install "https://github.com/alsd4git/h388x-cli/releases/download/v0.2.1/h388x_cli-0.2.1-py3-none-any.whl"
+uv tool install "https://github.com/alsd4git/h388x-cli/releases/download/v0.2.2/h388x_cli-0.2.2-py3-none-any.whl"
 ```
 
-The `v0.2.1` Release publishes both a wheel and source distribution. For a
+The `v0.2.2` release publishes both a wheel and source distribution. For a
 private repository, the verified asset-install flow uses an authenticated
 GitHub CLI session to download the wheel, then installs that local artifact with
 `uv`:
 
 ```bash
-gh release download v0.2.1 -R alsd4git/h388x-cli -p "h388x_cli-0.2.1-py3-none-any.whl"
-uv tool install ./h388x_cli-0.2.1-py3-none-any.whl
+gh release download v0.2.2 -R alsd4git/h388x-cli -p "h388x_cli-0.2.2-py3-none-any.whl"
+uv tool install ./h388x_cli-0.2.2-py3-none-any.whl
 h388x --help
 ```
 

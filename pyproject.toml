@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "h388x-cli"
-version = "0.2.1"
+version = "0.2.2"
 description = "Command-line interface for the TIM HUB+ ZTE H388X modem/router"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [
     { name = "Alessandro Digilio" },
