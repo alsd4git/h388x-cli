@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/alsd4git/h388x-cli/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/alsd4git/h388x-cli/actions/workflows/tests.yml)
 [![Latest release](https://img.shields.io/github/v/release/alsd4git/h388x-cli)](https://github.com/alsd4git/h388x-cli/releases)
+[![PyPI](https://img.shields.io/pypi/v/h388x-cli)](https://pypi.org/project/h388x-cli/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://raw.githubusercontent.com/alsd4git/h388x-cli/main/LICENSE)
 
 A command-line interface to manage your ZTE **H388X** modem (TIM HUB+),
@@ -16,20 +17,19 @@ specific to the AGZHM family. The CLI does not support every H388X firmware.
 
 ## Quick start
 
-For versions listed on [PyPI](https://pypi.org/project/h388x-cli/), use `uv tool install h388x-cli` or `uvx --from h388x-cli h388x --help`.
-
-You need Python 3.10 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/)
-and Git. Try the released CLI's help without a persistent installation or a modem session:
+You need Python 3.10 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Install [`h388x-cli` from PyPI](https://pypi.org/project/h388x-cli/). The installed command is
+`h388x`; showing help does not require a modem session:
 
 ```bash
-uvx --from "git+https://github.com/alsd4git/h388x-cli.git@v0.2.1" h388x --help
+uv tool install h388x-cli
+h388x --help
 ```
 
-For regular use, install the same released tag:
+To try it without a persistent installation:
 
 ```bash
-uv tool install "git+https://github.com/alsd4git/h388x-cli.git@v0.2.1"
-h388x --help
+uvx --from h388x-cli h388x --help
 ```
 
 Modem commands require access to the local network and WebUI administrator credentials.
