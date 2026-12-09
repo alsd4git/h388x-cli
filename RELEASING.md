@@ -1,7 +1,7 @@
 # Releasing h388x-cli
 
 `h388x-cli` uses `vMAJOR.MINOR.PATCH` tags and GitHub Releases. Development,
-validation and packaging use `uv`. PyPI uses the separate manual workflow below.
+validation and packaging use `uv`. PyPI publication follows a successful tagged release.
 
 ## Before tagging
 
@@ -131,13 +131,13 @@ The shortest no-clone path remains Git over SSH. The machine must already have
 GitHub SSH access to this repository:
 
 ```bash
-uv tool install "git+ssh://git@github.com/alsd4git/h388x-cli.git@v0.2.1"
+uv tool install "git+ssh://git@github.com/alsd4git/h388x-cli.git@v0.2.2"
 ```
 
 For a one-off invocation without a persistent tool install:
 
 ```bash
-uvx --from "git+ssh://git@github.com/alsd4git/h388x-cli.git@v0.2.1" h388x --help
+uvx --from "git+ssh://git@github.com/alsd4git/h388x-cli.git@v0.2.2" h388x --help
 ```
 
 Use an existing released tag; do not use an unpinned branch as the recommended install path.
@@ -145,8 +145,10 @@ Use an existing released tag; do not use an unpinned branch as the recommended i
 
 ## PyPI publication
 
-After the GitHub Release workflow succeeds, publish the verified wheel and source
-distribution with the manual workflow on `main`:
+After the tag's GitHub Release workflow succeeds, `publish-pypi.yml` verifies
+the release assets against that run's artifacts and publishes them to PyPI.
+If automatic publication did not start, verify that the version is absent from
+PyPI before dispatching the recovery workflow on `main`:
 
 ```sh
 gh workflow run publish-pypi.yml --ref main -f release-tag=vX.Y.Z
@@ -158,5 +160,6 @@ workflow `publish-pypi.yml`, environment `pypi`. Restrict this environment to
 the `main` branch. No shared API token is needed.
 
 The workflow requires the exact tag on `main` and compares the public files
-with the retained artifacts from the successful release workflow. Run it before
-those artifacts expire, then verify the uploaded version with a clean install.
+with the retained artifacts from the successful release workflow. For recovery,
+dispatch it before those artifacts expire. Verify the uploaded version with a
+clean install.
