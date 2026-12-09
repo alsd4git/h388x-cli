@@ -99,8 +99,10 @@ and [error-handling guide](https://github.com/alsd4git/h388x-cli/blob/main/docs/
 
 ## Installation
 
-The quick start uses the released Git tag. The guide also covers
-[one-off execution, SSH installation and release assets](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#installation).
+The quick start installs from PyPI. The
+[installation guide](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#installation)
+also covers one-off execution, installation from a GitHub release tag over HTTPS or SSH,
+and release assets.
 For source development and shell completion, see
 [local development](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#local-development) and
 [shell completion](https://github.com/alsd4git/h388x-cli/blob/main/docs/usage-guide.md#shell-completion).
